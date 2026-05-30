@@ -1,0 +1,23 @@
+# Install to /etc/systemd/system/bsewatch.service, then:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now bsewatch
+# Adjust User, WorkingDirectory and the venv path to your VPS.
+
+[Unit]
+Description=BSE Watch - corporate disclosure Telegram alerter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bsewatch
+WorkingDirectory=/opt/bse-watch
+EnvironmentFile=/opt/bse-watch/.env
+ExecStart=/opt/bse-watch/.venv/bin/python -m bsewatch
+Restart=always
+RestartSec=10
+# Restart even after repeated quick failures (e.g. BSE down at boot).
+StartLimitIntervalSec=0
+
+[Install]
+WantedBy=multi-user.target

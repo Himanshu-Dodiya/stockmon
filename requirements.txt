@@ -1,0 +1,8 @@
+# Core runtime dependencies. Pin majors so an upstream breaking change can't
+# silently break a deploy.
+python-telegram-bot[job-queue]==21.*
+bse>=2.0,<3.0
+python-dotenv>=1.0,<2.0
+
+# Dev/test
+pytest>=9.0,<10.0
